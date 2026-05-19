@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instruments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon_io/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="brand-text text-center pe-4 border-end">
+                    Amar Music<br>Trading
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="AMTcatalogue.html" id="catalogDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" onclick="window.location.href=this.href">
+                            Instruments
+                        </a>
+                        <ul class="dropdown-menu shadow border-0" aria-labelledby="catalogDropdown">
+                            <li><a class="dropdown-item fw-bold text-dark" href="AMTcatalogue.html">View All Instruments</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="AMTcatalogue.html#electric-guitars">Electric Guitars</a></li>
+                            <li><a class="dropdown-item" href="AMTcatalogue.html#bass-guitars">Bass Guitars</a></li>
+                            <li><a class="dropdown-item" href="AMTcatalogue.html#pianos-keyboards">Pianos & Keyboards</a></li>
+                            <li><a class="dropdown-item" href="AMTcatalogue.html#drum-kits">Drum Kits</a></li>
+                            <li><a class="dropdown-item" href="AMTcatalogue.html#audio-peripherals">Audio Peripherals</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="AMTabout.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="AMTcontact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex ms-lg-4 mt-3 mt-lg-0 align-items-center gap-3">
+                    <button class="btn btn-outline-dark border-0 position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                    </button>
+                    <div id="authContainer">
+                        <button class="btn btn-dark px-4 py-2 rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#authModal">
+                            <i class="bi bi-person-circle me-2"></i> Sign In
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 p-md-5 pt-0">
+                    <div class="text-center mb-4">
+                        <h3 class="fw-bold" style="font-family: 'Oswald', sans-serif;">WELCOME</h3>
+                        <p class="text-muted small">Login to access your orders and wishlist</p>
+                    </div>
+                    
+                    <ul class="nav nav-pills nav-justified mb-4" id="authTabs">
+                        <li class="nav-item">
+                            <a class="nav-link active bg-dark text-white fw-bold" data-bs-toggle="pill" href="#loginTab" onclick="this.classList.add('bg-dark', 'text-white'); document.getElementById('signupLink').classList.remove('bg-dark', 'text-white');">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold text-dark" id="signupLink" data-bs-toggle="pill" href="#signupTab" onclick="this.classList.add('bg-dark', 'text-white'); document.querySelector('#authTabs .active').classList.remove('bg-dark', 'text-white');">Sign Up</a>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="loginTab">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <input type="email" id="loginEmail" class="form-control py-2" placeholder="Email Address" required>
+                                </div>
+                                <div class="mb-4">
+                                    <input type="password" class="form-control py-2" placeholder="Password" required>
+                                </div>
+                                <button type="submit" class="btn btn-dark w-100 py-2 fw-bold">Login to Account</button>
+                            </form>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="signupTab">
+                            <form id="signupForm">
+                                <div class="mb-3">
+                                    <input type="text" id="signupName" class="form-control py-2" placeholder="Full Name" oninput="this.value = this.value.replace(/[0-9]/g, '')" pattern="^[a-zA-Z\s]+$" required>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="email" id="signupEmail" class="form-control py-2" placeholder="Email Address" required>
+                                </div>
+                                <div class="mb-4">
+                                    <input type="password" class="form-control py-2" placeholder="Create Password" minlength="6" required>
+                                </div>
+                                <button type="submit" class="btn btn-dark w-100 py-2 fw-bold">Create Account</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top text-center">
+                        <p class="text-muted small mb-2">Just want to browse and checkout quickly?</p>
+                        <button class="btn btn-outline-secondary w-100 py-2 fw-bold" onclick="continueAsGuest()">Continue as Guest</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-dark text-white border-0">
+                <h5 class="modal-title fw-bold"><i class="bi bi-person-badge me-2"></i> My Profile</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4 p-md-5">
+                
+                <div class="text-center mb-4">
+                    <i class="bi bi-person-circle" style="font-size: 5rem; color: #212529;"></i>
+                    <h3 id="profileNameDisplay" class="fw-bold mt-2 mb-0" style="font-family: 'Oswald', sans-serif;">User Name</h3>
+                    <p id="profileEmailDisplay" class="text-muted fs-6 mb-0">user@email.com</p>
+                </div>
+                
+                <ul class="nav nav-pills justify-content-center mb-4 gap-2 border-bottom pb-4" id="profileTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active rounded-pill px-4 fw-bold bg-dark text-white" data-bs-toggle="pill" data-bs-target="#ordersTab" type="button" onclick="this.classList.add('bg-dark', 'text-white'); document.querySelector('#profileTabs button:not(.active)').classList.remove('bg-dark', 'text-white');">
+                            <i class="bi bi-clock-history me-1"></i> Order History
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill px-4 fw-bold text-dark" data-bs-toggle="pill" data-bs-target="#wishlistTab" type="button" onclick="this.classList.add('bg-dark', 'text-white'); document.querySelector('#profileTabs button:not(.active)').classList.remove('bg-dark', 'text-white');">
+                            <i class="bi bi-heart me-1"></i> Wishlist
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="profileTabsContent">
+                    <div class="tab-pane fade show active" id="ordersTab">
+                        <div id="ordersContainer" class="list-group"></div>
+                    </div>
+                    <div class="tab-pane fade" id="wishlistTab">
+                        <div id="wishlistContainer" class="row g-3"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-0 justify-content-center pb-4 pt-3">
+                <button type="button" class="btn btn-outline-danger rounded-pill px-5 fw-bold" onclick="handleLogout()">
+                    <i class="bi bi-box-arrow-right me-2"></i> Logout Account
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header bg-dark text-white">
+            <h5 class="offcanvas-title fw-bold"><i class="bi bi-cart3 me-2"></i> Your Cart</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsContainer" class="flex-grow-1 overflow-auto">
+            </div>
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                    <span>Total:</span>
+                    <span id="cartTotal">₱0</span>
+                </div>
+                <button class="btn btn-dark w-100 py-3 fw-bold" onclick="checkoutCart()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+    <section id="catalog" class="py-5 flex-grow-1">
+        <div class="container">
+            
+            <div class="d-flex justify-content-between align-items-center filter-row mb-4 border-bottom pb-3">
+                <div class="d-flex align-items-center">
+                    <span class="me-3 fw-bold text-uppercase" style="font-family: 'Oswald', sans-serif;">Filter by Category:</span>
+                    <select id="categoryFilter" class="form-select form-select-sm shadow-sm w-auto cursor-pointer" style="cursor: pointer;">
+                        <option value="all">All Instruments</option>
+                        <option value="electric-guitars">Electric Guitars</option>
+                        <option value="bass-guitars">Bass Guitars</option>
+                        <option value="pianos-keyboards">Pianos & Keyboards</option>
+                        <option value="drum-kits">Drum Kits</option>
+                        <option value="audio-peripherals">Audio Peripherals</option>
+                    </select>
+                </div>
+                <div>
+                    <span id="productCount" class="text-muted fw-bold">30 products</span>
+                </div>
+            </div>
+
+            <div id="electric-guitars" class="catalog-section">
+                <h3 class="mb-4 fw-bold" style="font-family: 'Oswald', sans-serif;">ELECTRIC GUITARS</h3>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-5 g-4 mb-5">
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://www.jcraftguitars.com/cdn/shop/files/JCRAFTSC3VTSBIMG_0665.jpg?v=1738222287&width=1445" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">JCRAFT SC-2V ARCHTOP SINGLE CUT</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd1">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><span class="sale-badge">SALE</span><img src="https://www.jcraftguitars.com/cdn/shop/files/JCRAFTT1NTIMG_4107.jpg?v=1738228993" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">JCRAFT T-1 T-STYLE WITH GIGBAG</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd2">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://www.jcraftguitars.com/cdn/shop/files/JCRAFTARX3DSMIMG_0441.jpg?v=1773398176" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">JCRAFT ARX-3 JAM BUMANLAG - DESERT SAND</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd3">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://jollymusic.com.ph/cdn/shop/files/JCRAFTARX3BKMIMG_0623.jpg?v=1773386648&width=1445" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">JCRAFT ARX-3 JAM BUMANLAG - BLACK</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd4">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><span class="sale-badge">HOT</span><img src="https://ddmusic.ph/wp-content/uploads/2025/10/DD-Django-JR-Mahogany.jpg" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">D&D DJANGO MACAPAGAL SIGNATURE</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd9">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://ddmusic.ph/wp-content/uploads/2025/10/Raygun-Pink.jpg" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">D&D RAYMUND MARASIGAN SIGNATURE</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd26">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><span class="sale-badge">SALE</span><img src="https://static.wixstatic.com/media/9393e1_b06e33f43e0749f0a49f3b6c05825368~mv2.jpg/v1/fill/w_1106,h_926,al_c/9393e1_b06e33f43e0749f0a49f3b6c05825368~mv2.jpg" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">RJ SUPER VINTAGE</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd27">View Details</button></div></div></div>
+                </div>
+            </div>
+
+            <div id="bass-guitars" class="catalog-section">
+                <h3 class="mb-4 fw-bold" style="font-family: 'Oswald', sans-serif;">BASS GUITARS</h3>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-5 g-4 mb-5">
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://www.jcraftguitars.com/cdn/shop/files/IMG_8809.jpg?v=1738227472&width=533" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">JCRAFT VINTAGE J-STYLE 4-STRING</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd5">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://www.jcraftguitars.com/cdn/shop/files/IMG_4300.jpg?v=1738233630" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">JCRAFT MODERN P-STYLE 4-STRING</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd6">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://ddmusic.ph/wp-content/uploads/2026/02/luna-3-800x800.jpg" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">D&D RAIN BASS SIGNATURE</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd10">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxSNV8r8d2UgZUXh9L-FeldPKZsmydE23Kgw&s" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">CLIFTON P-BASS - SURF GREEN</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd11">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOM4FFB894hxFn6w7NPWirSTW3xz7xg7Ltrg&s" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">RJ BASIC BASS - RED</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd12">View Details</button></div></div></div>
+                </div>
+            </div>
+
+            <div id="pianos-keyboards" class="catalog-section">
+                <h3 class="mb-4 fw-bold" style="font-family: 'Oswald', sans-serif;">PIANOS & KEYBOARDS</h3>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-5 g-4 mb-5">
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><span class="sale-badge">SALE</span><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL1dcDRbDWEOuAOpwY4pfIddEbkkQhi-l59w&s" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">YAMAHA P-45 88-KEY DIGITAL PIANO</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd7">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB5M4UDd6XkWOUTCs2r7bljNl_M9_I5YqHNA&s" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">ROLAND FP-10 88-KEY DIGITAL PIANO</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd8">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://lazermusic.com.ph/cdn/shop/files/3_02590076-fd91-45c0-88e3-dee942106256.jpg?v=1767877879" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">FERNANDO 61-KEY ELECTRONIC KEYBOARD</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd13">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://globalmusic.ph/wp-content/uploads/2022/05/GL-988-2-600x600.png" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">GLOBAL GL-88 DIGITAL PIANO</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd14">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://ph-test-11.slatic.net/p/ff707a438cf8762f7f4a7e2a6f8fdb8d.jpg" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">DAVIS 54-KEY STARTER KEYBOARD</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd15">View Details</button></div></div></div>
+                </div>
+            </div>
+
+            <div id="drum-kits" class="catalog-section">
+                <h3 class="mb-4 fw-bold" style="font-family: 'Oswald', sans-serif;">DRUM KITS</h3>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-5 g-4 mb-5">
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://ph-live-01.slatic.net/p/5295b749a447525edd14c5f0fbda2bc5.jpg" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">FERNANDO 5-PIECE DRUM SET</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd16">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://img.lazcdn.com/live/ph/p/rj-drum-set-with-ride-cymbals-black-5152-9862981-1.jpg_720x720q80.jpg" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">RJ ACOUSTIC DRUM KIT - BLACK</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd17">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMU6WZbkD0MOcC1aBEx6jDbLvs9lKQ59wwgg&s" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">DAVIS 5-PIECE DRUM KIT - BLUE</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd18">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><span class="sale-badge">HOT</span><img src="https://down-ph.img.susercontent.com/file/ph-11134207-7r98z-lr6z0c2mjupwa2" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">CLIFTON ELECTRONIC DRUM KIT</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd19">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://down-ph.img.susercontent.com/file/5518ab9340761c2e907636a931e5aae7" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">GLOBAL JUNIOR DRUM SET - SILVER</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd20">View Details</button></div></div></div>
+                </div>
+            </div>
+
+            <div id="audio-peripherals" class="catalog-section">
+                <h3 class="mb-4 fw-bold" style="font-family: 'Oswald', sans-serif;">AUDIO PERIPHERALS</h3>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-5 g-4 mb-5">
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://jgsuperstore.com/cdn/shop/files/ac17184d322954c30ac9bb8843fab903.jpg?v=1755222400" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">KEVLER ZLX-15D ACTIVE SPEAKER</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd21">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoKNnqZlsL2gCdqgRD2UEYjgRfwHbT4TpCyA&s" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">KONZERT KS-450V KARAOKE SPEAKER</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd22">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://ansons.ph/wp-content/uploads/2020/06/BF-108.png" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">CROWN BF-108 ACTIVE SUBWOOFER</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd23">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><span class="sale-badge">SALE</span><img src="https://down-ph.img.susercontent.com/file/ph-11134207-7r992-luoundzkoi5670" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">TRIDENT TR-700 DYNAMIC MIC</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd24">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/b689e13b5844458e9763cbf5ad5ebaeb~tplv-o3syd03w52-crop-webp:2048:1536.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my3&from=2378011839" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">PLATINUM KS-5 JUNIOR LITE PLAYER</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd25">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://western.com.ph/wp-content/uploads/2021/08/SAKURA_AV735UB-1200x1114.jpg" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">SAKURA AV-735 UB AMPLIFIER</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd28">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://jgsuperstore.com/cdn/shop/products/2e46f1b11a9fad77292e32df6578fab7.jpg_720x720q80.jpg?v=1675061135&width=1445" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">KEVLER KR-312 12" KARAOKE SPEAKER</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd29">View Details</button></div></div></div>
+                    <div class="col"><div class="card catalog-card h-100 shadow-sm position-relative"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXvygxwCB2iMCnDGFBc4TWPzw9HGE7gLPElQ&s" class="card-img-top"><div class="catalog-footer h-100"><span class="mb-3">KONZERT KCS-222 MICROPHONE SYSTEM</span><button type="button" class="btn btn-order mt-auto" data-bs-toggle="modal" data-bs-target="#modalProd30">View Details</button></div></div></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="modal fade" id="modalProd1" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">JCRAFT SC-2V ARCHTOP - Tuxedo Black</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://www.jcraftguitars.com/cdn/shop/files/JCRAFTSC3VTSBIMG_0665.jpg?v=1738222287&width=1445" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱12,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Mahogany Body, Alnico Humbuckers</li><li><strong>Brand:</strong> JCraft</li></ul><a href="AMTpayment.html?product=JCraft%20SC-2V" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd2" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">JCRAFT T-1 T-STYLE WITH GIGBAG</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://www.jcraftguitars.com/cdn/shop/files/JCRAFTT1NTIMG_4107.jpg?v=1738228993" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold"><del class="text-muted fs-5">₱8,000</del> ₱6,999</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Alder Body, Vintage Single Coils</li><li><strong>Brand:</strong> JCraft</li></ul><a href="AMTpayment.html?product=JCraft%20T-1" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd3" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">JCRAFT ARX-3 JAM BUMANLAG - DESERT SAND</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://www.jcraftguitars.com/cdn/shop/files/JCRAFTARX3DSMIMG_0441.jpg?v=1773398176" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱14,999</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Roasted Maple Neck, HSS Config</li><li><strong>Brand:</strong> JCraft Signature Series</li></ul><a href="AMTpayment.html?product=JCraft%20ARX-3%20Sand" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd4" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">JCRAFT ARX-3 JAM BUMANLAG - BLACK</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://jollymusic.com.ph/cdn/shop/files/JCRAFTARX3BKMIMG_0623.jpg?v=1773386648&width=1445" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱14,999</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Roasted Maple Neck, HSS Config</li><li><strong>Brand:</strong> JCraft Signature Series</li></ul><a href="AMTpayment.html?product=JCraft%20ARX-3%20Black" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd9" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">D&D DJANGO MACAPAGAL SIGNATURE</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://ddmusic.ph/wp-content/uploads/2025/10/DD-Django-JR-Mahogany.jpg" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱13,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Classic ST-Style, High Output Pickups</li><li><strong>Brand:</strong> D&D Custom Guitars</li></ul><a href="AMTpayment.html?product=DD%20Django" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd5" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">JCRAFT VINTAGE J-STYLE 4-STRING</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://ddmusic.ph/wp-content/uploads/2025/10/Raygun-Pink.jpg" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱9,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Poplar Body, J-Style Pickups</li><li><strong>Brand:</strong> JCraft</li></ul><a href="AMTpayment.html?product=JCraft%20J-Bass" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd6" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">JCRAFT MODERN P-STYLE 4-STRING</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://static.wixstatic.com/media/9393e1_b06e33f43e0749f0a49f3b6c05825368~mv2.jpg/v1/fill/w_1106,h_926,al_c/9393e1_b06e33f43e0749f0a49f3b6c05825368~mv2.jpg" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱10,000</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Active EQ, Split-Coil Pickup</li><li><strong>Brand:</strong> JCraft</li></ul><a href="AMTpayment.html?product=JCraft%20P-Bass" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd10" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">D&D RAIN BASS SIGNATURE</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://www.jcraftguitars.com/cdn/shop/files/IMG_8809.jpg?v=1738227472&width=5333" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱15,000</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> 5-String, Ash Body, Active Preamp</li><li><strong>Brand:</strong> D&D Custom Guitars</li></ul><a href="AMTpayment.html?product=DD%20Rain%20Bass" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd11" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">CLIFTON P-BASS - SURF GREEN</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1485038101637-2d4833df1b35?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱6,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Basswood Body, Split-coil</li><li><strong>Brand:</strong> Clifton</li></ul><a href="AMTpayment.html?product=Clifton%20P-Bass" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd12" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">RJ BASIC BASS - RED</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1471440671318-55bdbb772f93?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱5,999</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Starter Bass, Passive Pickups</li><li><strong>Brand:</strong> RJ Guitars</li></ul><a href="AMTpayment.html?product=RJ%20Basic%20Bass" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd7" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">YAMAHA P-45 88-KEY DIGITAL PIANO</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1552422535-c45813c61732?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold"><del class="text-muted fs-5">₱28,000</del> ₱25,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Graded Hammer Standard (GHS) Keyboard</li><li><strong>Brand:</strong> Yamaha</li></ul><a href="AMTpayment.html?product=Yamaha%20P-45" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd8" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">ROLAND FP-10 88-KEY DIGITAL PIANO</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱32,000</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> PHA-4 Standard Keyboard, SuperNATURAL Sound</li><li><strong>Brand:</strong> Roland</li></ul><a href="AMTpayment.html?product=Roland%20FP-10" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd13" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">FERNANDO 61-KEY ELECTRONIC KEYBOARD</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1595069906974-f9ae70c32ba4?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱4,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> 255 Tones/Rhythms, Pitch Bend</li><li><strong>Brand:</strong> Fernando</li></ul><a href="AMTpayment.html?product=Fernando%2061-Key" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd14" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">GLOBAL GL-88 DIGITAL PIANO</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1571974599782-87624638275e?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱14,000</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Semi-Weighted Keys, Sustain Pedal Included</li><li><strong>Brand:</strong> Global</li></ul><a href="AMTpayment.html?product=Global%20GL-88" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd15" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">DAVIS 54-KEY STARTER KEYBOARD</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1601312386377-5058778ce358?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱2,200</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Great for Kids, Battery Operable</li><li><strong>Brand:</strong> Davis</li></ul><a href="AMTpayment.html?product=Davis%2054-Key" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd16" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">FERNANDO 5-PIECE DRUM SET</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱16,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Complete Hardware & Cymbals Included</li><li><strong>Brand:</strong> Fernando</li></ul><a href="AMTpayment.html?product=Fernando%20Drumkit" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd17" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">RJ ACOUSTIC DRUM KIT - BLACK</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1543791939-9eff7270f80e?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱14,999</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Standard Sizes, Black Sparkle Finish</li><li><strong>Brand:</strong> RJ Guitars</li></ul><a href="AMTpayment.html?product=RJ%20Drumkit" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd18" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">DAVIS 5-PIECE DRUM KIT - BLUE</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1556449895-a33c9fac3300?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱13,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Birch Shells, Entry-level</li><li><strong>Brand:</strong> Davis</li></ul><a href="AMTpayment.html?product=Davis%20Drumkit" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd19" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">CLIFTON ELECTRONIC DRUM KIT</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1524230659092-07f99a75c013?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱18,000</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Mesh Pads, MIDI Output</li><li><strong>Brand:</strong> Clifton</li></ul><a href="AMTpayment.html?product=Clifton%20E-Drums" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd20" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">GLOBAL JUNIOR DRUM SET - SILVER</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1505370251787-8e65839b2512?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱6,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Sized for kids ages 5-10</li><li><strong>Brand:</strong> Global</li></ul><a href="AMTpayment.html?product=Global%20Junior%20Drums" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd21" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">KEVLER ZLX-15D ACTIVE SPEAKER</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1545464333-9cea89ee67bb?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱12,000</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> 15-inch, 1000W Peak, Bluetooth</li><li><strong>Brand:</strong> Kevler</li></ul><a href="AMTpayment.html?product=Kevler%20ZLX-15D" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd22" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">KONZERT KS-450V KARAOKE SPEAKER</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1615828456860-9154ec5a7a8f?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱8,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> 10-inch 3-way, High Output</li><li><strong>Brand:</strong> Konzert</li></ul><a href="AMTpayment.html?product=Konzert%20KS-450V" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd23" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">CROWN BF-108 ACTIVE SUBWOOFER</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1612450375990-2ff586cf6179?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱9,800</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> 12-inch, Deep Bass Tech</li><li><strong>Brand:</strong> Crown</li></ul><a href="AMTpayment.html?product=Crown%20BF-108" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd24" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">TRIDENT TR-700 DYNAMIC MIC</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold"><del class="text-muted fs-5">₱1,500</del> ₱999</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Cardioid Pattern, With 5m Cable</li><li><strong>Brand:</strong> Trident</li></ul><a href="AMTpayment.html?product=Trident%20TR-700" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd25" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">PLATINUM KS-5 JUNIOR LITE PLAYER</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1516280440502-132d7dc96eeb?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱3,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> 17,000+ Songs, USB Playback</li><li><strong>Brand:</strong> Platinum Karaoke</li></ul><a href="AMTpayment.html?product=Platinum%20KS-5" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+
+    <div class="modal fade" id="modalProd26" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">D&D RAYMUND MARASIGAN SIGNATURE</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1562608409-b6b8da9810a0?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱14,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Offset Body, Humbucker Pickups</li><li><strong>Brand:</strong> D&D Custom Guitars (PH)</li></ul><a href="AMTpayment.html?product=DD%20Raymund%20Marasigan" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd27" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">RJ SUPER VINTAGE</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1549845012-70b925fbd28e?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱8,999</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Classic S-Style, Alnico Pickups</li><li><strong>Brand:</strong> RJ Guitars (PH)</li></ul><a href="AMTpayment.html?product=RJ%20Super%20Vintage" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd28" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">SAKURA AV-735 UB AMPLIFIER</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1558000143-a78fa84f74d5?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱6,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> 700W x 2, Bluetooth/USB/SD Support</li><li><strong>Brand:</strong> Sakura</li></ul><a href="AMTpayment.html?product=Sakura%20AV735" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd29" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">KEVLER KR-312 12" KARAOKE SPEAKER</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1545464333-9cea89ee67bb?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱8,000</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> 600W, 3-Way Bass Reflex</li><li><strong>Brand:</strong> Kevler</li></ul><a href="AMTpayment.html?product=Kevler%20KR312" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+    <div class="modal fade" id="modalProd30" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">KONZERT KCS-222 MICROPHONE SYSTEM</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body p-4"><div class="row align-items-center"><div class="col-md-5 text-center"><img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded shadow-sm"></div><div class="col-md-7 mt-3 mt-md-0"><h3 class="text-danger fw-bold">₱3,500</h3><ul class="mt-3 text-muted"><li><strong>Features:</strong> Dual UHF Wireless Mics</li><li><strong>Brand:</strong> Konzert</li></ul><a href="AMTpayment.html?product=Konzert%20KCS222" class="btn btn-order w-100 py-2">Proceed to Order <i class="bi bi-arrow-right-circle ms-2"></i></a></div></div></div></div></div></div>
+
+    <footer class="bg-white py-3 border-top mt-auto">
+        <div class="container text-center">
+            <p class="mb-0 fw-bold small text-muted">&copy; 2026 Amar Music Trading. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

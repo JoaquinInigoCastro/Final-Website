@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon_io/favicon.ico" type="image/x-icon">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+    <nav class="navbar navbar-expand-lg bg-white sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="brand-text text-center pe-4 border-end">
+                    Amar Music<br>Trading
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="AMTcatalogue.html" id="catalogDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" onclick="window.location.href=this.href">
+                            Instruments
+                        </a>
+                        <ul class="dropdown-menu shadow border-0" aria-labelledby="catalogDropdown">
+                            <li><a class="dropdown-item fw-bold text-dark" href="AMTcatalogue.html">View All Instruments</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="AMTcatalogue.html#electric-guitars">Electric Guitars</a></li>
+                            <li><a class="dropdown-item" href="AMTcatalogue.html#bass-guitars">Bass Guitars</a></li>
+                            <li><a class="dropdown-item" href="AMTcatalogue.html#pianos-keyboards">Pianos & Keyboards</a></li>
+                            <li><a class="dropdown-item" href="AMTcatalogue.html#drum-kits">Drum Kits</a></li>
+                            <li><a class="dropdown-item" href="AMTcatalogue.html#audio-peripherals">Audio Peripherals</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="AMTabout.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="AMTcontact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-dark text-white p-4">
+                            <h4 class="mb-0"><i class="bi bi-lock-fill me-2"></i> Secure Checkout</h4>
+                        </div>
+                        <div class="card-body p-4 p-md-5">
+                            
+                            <div class="alert alert-info mb-4">
+                                <strong>Selected Item(s):</strong> <span id="checkoutItemName" class="fw-bold">Loading...</span>
+                            </div>
+
+                            <form id="paymentForm">
+                                <h5 class="mb-3 border-bottom pb-2">Shipping Information</h5>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">First Name</label>
+                                        <input type="text" id="shippingFirstName" class="form-control" oninput="this.value = this.value.replace(/[0-9]/g, '')" pattern="^[a-zA-Z\s]+$" title="Only letters are allowed" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Last Name</label>
+                                        <input type="text" id="shippingLastName" class="form-control" oninput="this.value = this.value.replace(/[0-9]/g, '')" pattern="^[a-zA-Z\s]+$" title="Only letters are allowed" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Delivery Address</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <h5 class="mb-3 border-bottom pb-2">Payment Details</h5>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Select Payment Method</label>
+                                    <div class="d-flex flex-wrap gap-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="paymentMethod" id="methodCard" value="card" checked>
+                                            <label class="form-check-label" for="methodCard">
+                                                <i class="bi bi-credit-card-2-front me-1"></i> Credit/Debit Card
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="paymentMethod" id="methodGCash" value="gcash">
+                                            <label class="form-check-label" for="methodGCash">
+                                                <i class="bi bi-phone me-1"></i> GCash (E-Wallet)
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="paymentMethod" id="methodCOD" value="cod">
+                                            <label class="form-check-label" for="methodCOD">
+                                                <i class="bi bi-cash-coin me-1"></i> Cash on Delivery (COD)
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="cardDetailsContainer" class="row g-3 mb-4">
+                                    <div class="col-12">
+                                        <label class="form-label">Name on Card</label>
+                                        <input type="text" class="form-control card-input" oninput="this.value = this.value.replace(/[0-9]/g, '')" pattern="^[a-zA-Z\s]+$" title="Only letters are allowed" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Card Number</label>
+                                        <input type="text" class="form-control card-input" placeholder="0000 0000 0000 0000" minlength="16" maxlength="19" oninput="this.value = this.value.replace(/[^0-9\s]/g, '')" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Expiry Date</label>
+                                        <input type="text" class="form-control card-input" placeholder="MM/YY" maxlength="5" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/^([0-9]{2})([0-9]{1,2})/, '$1/$2')" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" title="Please use MM/YY format (e.g. 12/25)" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">CVV</label>
+                                        <input type="password" class="form-control card-input" placeholder="123" minlength="3" maxlength="4" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+                                    </div>
+                                </div>
+
+                                <div id="gcashDetailsContainer" class="row g-3 mb-4" style="display: none;">
+                                    <div class="col-12">
+                                        <label class="form-label">GCash Mobile Number</label>
+                                        <input type="text" class="form-control gcash-input" placeholder="09XX XXX XXXX" minlength="11" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                    </div>
+                                    <div class="col-12 text-muted small">
+                                        <i class="bi bi-info-circle me-1"></i> You will receive an SMS prompt on this number to authorize the transaction.
+                                    </div>
+                                </div>
+
+                                <h5 class="mb-3 border-bottom pb-2">Verification</h5>
+                                <div class="mb-4">
+                                    <label class="form-label small text-muted">Please type the characters below to confirm your payment *</label>
+                                    <input type="text" id="captchaInput" class="form-control mb-2" style="max-width: 200px;" required>
+                                    <div id="captchaDisplay" class="bg-white border p-2 d-inline-block fw-bold text-decoration-line-through text-muted" style="letter-spacing: 5px; user-select: none;">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-order w-100 py-3 fs-5 mt-3">Confirm Payment <i class="bi bi-shield-check ms-2"></i></button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="reviewModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="reviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-dark text-white shadow-sm">
+                    <h5 class="modal-title" id="reviewModalLabel"><i class="bi bi-star-fill text-warning me-2"></i> Product Feedback</h5>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted small">Your order has been logged successfully! Share your score and feedback regarding your selected instruments below.</p>
+                    <form id="reviewForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Select Purchased Item to Review</label>
+                            <select id="reviewProductSelect" class="form-select" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small d-block">Your Rating</label>
+                            <div class="fs-3 text-warning mb-1" id="starRatingSelector" style="cursor: pointer; user-select: none;">
+                                <i class="bi bi-star-fill review-star" data-star="1"></i>
+                                <i class="bi bi-star-fill review-star" data-star="2"></i>
+                                <i class="bi bi-star-fill review-star" data-star="3"></i>
+                                <i class="bi bi-star-fill review-star" data-star="4"></i>
+                                <i class="bi bi-star-fill review-star" data-star="5"></i>
+                            </div>
+                            <input type="hidden" id="reviewRatingInput" value="5">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Comments & Details</label>
+                            <textarea id="reviewCommentInput" class="form-control" rows="3" placeholder="Write your review here... (Optional)"></textarea>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="button" class="btn btn-light border btn-sm" id="skipReviewBtn">Skip & Return</button>
+                            <button type="submit" class="btn btn-dark btn-sm px-3">Submit Review</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white py-3 border-top mt-auto">
+        <div class="container text-center">
+            <p class="mb-0 fw-bold small text-muted">&copy; 2026 Amar Music Trading. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const captchaDisplay = document.getElementById('captchaDisplay');
+            const captchaInput = document.getElementById('captchaInput');
+            const form = document.getElementById('paymentForm');
+            
+            const cardDetailsContainer = document.getElementById('cardDetailsContainer');
+            const gcashDetailsContainer = document.getElementById('gcashDetailsContainer');
+            
+            const cardInputs = document.querySelectorAll('.card-input');
+            const gcashInputs = document.querySelectorAll('.gcash-input');
+            const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+            
+            let currentCaptcha = '';
+            let orderSummaryItems = [];
+
+            // Payment Method Toggling logic 
+            paymentRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    cardDetailsContainer.style.display = 'none';
+                    gcashDetailsContainer.style.display = 'none';
+                    cardInputs.forEach(input => input.removeAttribute('required'));
+                    gcashInputs.forEach(input => input.removeAttribute('required'));
+
+                    if (this.value === 'card') {
+                        cardDetailsContainer.style.display = 'flex';
+                        cardInputs.forEach(input => input.setAttribute('required', ''));
+                    } else if (this.value === 'gcash') {
+                        gcashDetailsContainer.style.display = 'flex';
+                        gcashInputs.forEach(input => input.setAttribute('required', ''));
+                    }
+                });
+            });
+
+            // Dynamically Extract Product details from URL or Cart
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            if (urlParams.get('source') === 'cart' && window.appState && window.appState.cart.length > 0) {
+                // Scenario 1: User came from the Off-Canvas Cart
+                orderSummaryItems = [...window.appState.cart];
+                const total = window.appState.cart.reduce((sum, item) => sum + item.price, 0);
+                document.getElementById('checkoutItemName').textContent = window.appState.cart.length + ' item(s) from Cart (Total: ₱' + total.toLocaleString() + ')';
+            
+            } else if (urlParams.get('product')) {
+                // Scenario 2: User clicked "Proceed to Checkout" on a specific instrument modal
+                const dynamicProductName = urlParams.get('product'); // Automatically decodes spaces/characters
+                const dynamicPrice = parseInt(urlParams.get('price')) || 0; // Fetches price if you ever decide to add it
+                
+                orderSummaryItems = [{ name: dynamicProductName, price: dynamicPrice }];
+                
+                const priceLabel = dynamicPrice > 0 ? ' (Total: ₱' + dynamicPrice.toLocaleString() + ')' : '';
+                document.getElementById('checkoutItemName').textContent = dynamicProductName + priceLabel;
+                
+            } else {
+                // Scenario 3: Absolute Fallback
+                orderSummaryItems = [{ name: 'Default Store Item', price: 0 }];
+                document.getElementById('checkoutItemName').textContent = 'Default Store Item';
+            }
+
+            // CAPTCHA Generator
+            function generateCaptcha() {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+                let captcha = '';
+                for (let i = 0; i < 5; i++) {
+                    captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                currentCaptcha = captcha;
+                captchaDisplay.textContent = currentCaptcha.split('').join(' ');
+            }
+
+            generateCaptcha();
+
+            // Interactive Rating Engine
+            let selectedRating = 5;
+            const reviewStars = document.querySelectorAll('.review-star');
+            reviewStars.forEach(star => {
+                star.addEventListener('click', function() {
+                    selectedRating = parseInt(this.getAttribute('data-star'));
+                    document.getElementById('reviewRatingInput').value = selectedRating;
+                    reviewStars.forEach(s => {
+                        const starVal = parseInt(s.getAttribute('data-star'));
+                        if (starVal <= selectedRating) {
+                            s.classList.replace('bi-star', 'bi-star-fill');
+                        } else {
+                            s.classList.replace('bi-star-fill', 'bi-star');
+                        }
+                    });
+                });
+            });
+
+            // Form Submit Interceptor
+            form.addEventListener('submit', function(e) {
+                e.preventDefault(); 
+                
+                if (captchaInput.value === currentCaptcha) {
+                    const chosenMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+                    let statusText = 'Paid';
+                    if(chosenMethod === 'cod') statusText = 'Pending (COD)';
+                    if(chosenMethod === 'gcash') statusText = 'Paid (GCash)';
+
+                    const firstName = document.getElementById('shippingFirstName').value;
+                    const lastName = document.getElementById('shippingLastName').value;
+                    const customerFullName = (firstName && lastName) ? `${firstName} ${lastName}` : 'Guest Customer';
+                    
+                    const customerEmail = (window.appState && window.appState.user) ? window.appState.user.email : 'guest';
+
+                    const orderTotal = orderSummaryItems.reduce((sum, item) => sum + item.price, 0);
+                    const newOrder = {
+                        id: 'ORD-' + Math.floor(Math.random() * 100000),
+                        date: new Date().toLocaleDateString(),
+                        customerName: customerFullName,
+                        customerEmail: customerEmail,
+                        items: orderSummaryItems,
+                        total: orderTotal,
+                        status: statusText,
+                        paymentMethod: chosenMethod
+                    };
+
+                    let currentOrders = JSON.parse(localStorage.getItem('amt_orders')) || [];
+                    currentOrders.unshift(newOrder);
+                    localStorage.setItem('amt_orders', JSON.stringify(currentOrders));
+                    
+                    if (window.appState) {
+                        window.appState.orders = currentOrders;
+                        window.appState.cart = [];
+                    }
+                    localStorage.setItem('amt_cart', JSON.stringify([]));
+
+                    const productSelect = document.getElementById('reviewProductSelect');
+                    productSelect.innerHTML = '';
+                    orderSummaryItems.forEach(item => {
+                        const option = document.createElement('option');
+                        option.value = item.name;
+                        option.textContent = item.name;
+                        productSelect.appendChild(option);
+                    });
+
+                    const reviewModalEl = new bootstrap.Modal(document.getElementById('reviewModal'));
+                    reviewModalEl.show();
+
+                    document.getElementById('reviewForm').onsubmit = function(revEvent) {
+                        revEvent.preventDefault();
+                        const chosenProduct = productSelect.value;
+                        const score = parseInt(document.getElementById('reviewRatingInput').value);
+                        const commentText = document.getElementById('reviewCommentInput').value || 'No comment provided.';
+
+                        const newReview = {
+                            product: chosenProduct,
+                            user: customerFullName,
+                            rating: '★'.repeat(score) + '☆'.repeat(5 - score),
+                            review: commentText,
+                            date: new Date().toLocaleDateString()
+                        };
+
+                        let storedReviews = JSON.parse(localStorage.getItem('amt_reviews')) || [];
+                        storedReviews.unshift(newReview);
+                        localStorage.setItem('amt_reviews', JSON.stringify(storedReviews));
+
+                        reviewModalEl.hide();
+                        
+                        if(typeof customAlert === 'function') {
+                            customAlert('Review successfully recorded! Thank you for your feedback.', () => {
+                                window.location.href = 'index.html';
+                            });
+                        } else {
+                            alert('Review successfully recorded! Thank you for your feedback.');
+                            window.location.href = 'index.html';
+                        }
+                    };
+
+                    document.getElementById('skipReviewBtn').onclick = function() {
+                        window.location.href = 'index.html';
+                    };
+
+                } else {
+                    if(typeof customAlert === 'function') {
+                        customAlert('Incorrect CAPTCHA characters. Please try again.');
+                    } else {
+                        alert('Incorrect CAPTCHA characters. Please try again.');
+                    }
+                    captchaInput.value = '';
+                    generateCaptcha();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
